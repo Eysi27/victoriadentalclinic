@@ -35,6 +35,10 @@ if (mysqli_num_rows($results) > 0) {
 
 		$event = array();
 		$event['event_id'] = $row['event_id'];
+		$event['event_name'] = $eventName;
+		$event['event_start_date'] = date('Y-m-d', strtotime($row['event_start_date']));
+		$event['event_end_date'] = date('Y-m-d', strtotime($row['event_end_date']));
+		$event['event_time'] = $row['event_time'];
 		$formattedTime = date("g:i A", strtotime($row['event_time']));
 
 		$event['title'] = $eventName . "\nTime: " . $formattedTime;

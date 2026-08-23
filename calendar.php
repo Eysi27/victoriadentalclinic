@@ -79,12 +79,13 @@ error_reporting(0);
                     <div class="modal-dialog modal-md" role="document">
                         <div class="modal-content">
                             <div class="modal-header">
-                                <h5 class="modal-title" id="modalLabel">Add New Event</h5>
+                                <h5 class="modal-title" id="modalLabel">Appointment</h5>
                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                     <span aria-hidden="true">×</span>
                                 </button>
                             </div>
                             <div class="modal-body">
+                                <input type="hidden" id="event_id" value="">
                                 <div class="img-container">
                                     <div class="row">
                                         <div class="col-sm-12">
@@ -150,6 +151,8 @@ Dentist:</textarea>
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-primary" onclick="save_event()">Save Event</button>
+                                <button type="button" id="delete_event_button" class="btn btn-danger"
+                                    onclick="eventDeletion($('#event_id').val())" disabled>Delete Event</button>
                             </div>
                         </div>
                     </div>
@@ -179,7 +182,7 @@ Dentist:</textarea>
             <script src="js/sb-admin-2.min.js"></script>
             <script src="controllers/logOutConroller.js"></script>
             <script src="controllers/sessionController.js"></script>
-            <script src="controllers/calendarController-v3.js"></script>
+            <script src="controllers/calendarController-v4.js"></script>
 
 
 

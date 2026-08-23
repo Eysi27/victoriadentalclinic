@@ -39,6 +39,10 @@ function display_events() {
 
         events.push({
           event_id: item.event_id,
+          event_name: item.event_name,
+          event_start_date: item.event_start_date,
+          event_end_date: item.event_end_date,
+          event_time: item.event_time,
           title: item.title,
           start: item.start,
           end: item.end,
@@ -66,14 +70,37 @@ function display_events() {
         events: events,
 
         select: function (start, end) {
+          $('#event_id').val('');
+          $('#delete_event_button').prop('disabled', true);
+          $('#modalLabel').text('Appointment');
+          $('#customEvent').prop('checked', true);
+          toggleEventInput();
           $('#event_start_date').val(moment(start).format('YYYY-MM-DD'));
           $('#event_end_date').val(moment(end).format('YYYY-MM-DD'));
           $('#event_entry_modal').modal('show');
         },
 
         eventRender: function (event, element) {
-          element.on('click', function () {
-            eventDeletion(event.event_id);
+          element.on('click', function (clickEvent) {
+            clickEvent.preventDefault();
+            $('#event_id').val(event.event_id);
+            $('#event_start_date').val(event.event_start_date);
+            $('#event_end_date').val(event.event_end_date);
+            $('#appointmentTime').val(event.event_time.substring(0, 5));
+
+            if (['Closed', 'Fully Booked', 'Holiday-Closed'].indexOf(event.event_name) !== -1) {
+              $('#defaultEvent').prop('checked', true);
+              $('#event_name').val(event.event_name);
+            } else {
+              $('#customEvent').prop('checked', true);
+              $('#custom_event_name').val(event.event_name);
+            }
+
+            toggleEventInput();
+            $('#modalLabel').text('Edit Appointment');
+            $('#delete_event_button').prop('disabled', false);
+            $('#event_entry_modal').modal('show');
+            return false;
           });
         }
       });
@@ -89,7 +116,11 @@ function display_events() {
 }
 function eventDeletion(id) {
 
-  var x = confirm("Are you sure you want to delete this event?" + id);
+  if (!id) {
+    return false;
+  }
+
+  var x = confirm("Are you sure you want to delete this event?");
   if (x) {
 
     var fd = new FormData();
@@ -131,13 +162,15 @@ function save_event() {
     return false;
   }
   var event_time = $("#appointmentTime").val(); // e.g. "14:30"
+  var eventId = $("#event_id").val();
 
 
   $.ajax({
-    url: "save_event.php",
+    url: eventId ? "update_event.php" : "save_event.php",
     type: "POST",
     dataType: "json",
     data: {
+      event_id: eventId,
       event_name: event_name,
       event_start_date: event_start_date,
       event_end_date: event_end_date,
