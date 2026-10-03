@@ -1,8 +1,9 @@
 <?php
 
 include_once("properties.php");
-session_start();
+
 error_reporting(0);
+session_start();
 echo '
  <!-- Sidebar -->
         <ul class="navbar-nav ' . $sidebarColor . ' sidebar sidebar-dark  toggled" id="accordionSidebar">
